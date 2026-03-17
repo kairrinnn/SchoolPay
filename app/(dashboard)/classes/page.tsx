@@ -39,14 +39,14 @@ export default async function ClassesPage() {
     <div className="space-y-5">
       <div className="flex items-center justify-between gap-4">
         <div className="flex items-baseline gap-3">
-          <h1 className="text-[22px] font-semibold text-slate-900 tracking-tight">Classes</h1>
+          <h1 className="text-[28px] font-extrabold text-slate-900 tracking-tight font-display">Classes</h1>
           <span className="text-[13px] text-slate-400">{classes.length} au total</span>
         </div>
         {canWrite && <AddClassDialog />}
       </div>
 
       {classes.length === 0 ? (
-        <div className="text-center py-16 bg-white rounded-xl border border-slate-200/60 shadow-sm">
+        <div className="text-center py-16 glass-card rounded-[1.75rem]">
           <div className="w-12 h-12 rounded-xl bg-slate-100 flex items-center justify-center mx-auto mb-4">
             <BookOpen className="h-6 w-6 text-slate-400" />
           </div>
@@ -66,12 +66,12 @@ export default async function ClassesPage() {
             const paidPct = total > 0 ? Math.round((paidCount / total) * 100) : 0
 
             return (
-              <div key={cls.id} className="bg-white rounded-xl border border-slate-200/60 shadow-sm p-5 hover:shadow-md transition-shadow">
+              <div key={cls.id} className="glass-card glass-card-hover rounded-[1.75rem] p-6">
                 {/* Header */}
                 <div className="flex items-center justify-between mb-4">
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-9 h-9 rounded-lg bg-violet-100 flex items-center justify-center shrink-0">
-                      <BookOpen className="h-4 w-4 text-violet-600" />
+                    <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-primary to-violet-700 flex items-center justify-center shrink-0 shadow-primary-glow/30">
+                      <BookOpen className="h-4 w-4 text-white" />
                     </div>
                     <p className="text-[14px] font-semibold text-slate-800 truncate">{cls.name}</p>
                   </div>
@@ -88,9 +88,14 @@ export default async function ClassesPage() {
                       <span>Paiements ce mois</span>
                       <span className="font-medium text-slate-600">{paidPct}%</span>
                     </div>
-                    <div className="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                    <div className="w-full h-2 bg-white/50 rounded-full overflow-hidden">
                       <div
-                        className="h-full bg-emerald-500 rounded-full transition-all"
+                        className={cn(
+                          'h-full rounded-full transition-all',
+                          paidPct >= 80 ? 'bg-gradient-to-r from-emerald-400 to-emerald-600' :
+                          paidPct >= 50 ? 'bg-gradient-to-r from-amber-400 to-orange-500' :
+                          'bg-gradient-to-r from-red-400 to-red-600'
+                        )}
                         style={{ width: `${paidPct}%` }}
                       />
                     </div>

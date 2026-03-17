@@ -36,16 +36,21 @@ function NavContent({
   schoolName: string
 }) {
   return (
-    <div className="flex flex-col h-full bg-white dark:bg-slate-950">
+    <div className="flex flex-col h-full" style={{ background: 'var(--sidebar-bg)' }}>
+      {/* Gradient shimmer strip at top */}
+      <div className="absolute top-0 left-0 right-0 h-32 bg-gradient-to-b from-primary/10 to-transparent pointer-events-none" />
+
       {/* Brand area */}
-      <div className="px-6 py-8">
+      <div className="px-6 py-8 relative z-10">
         <div className="flex items-center gap-3">
-          <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-primary shadow-lg shadow-primary/25 shrink-0">
-            <GraduationCap className="h-5 w-5 text-white" strokeWidth={2.5} />
+          <div className="flex items-center justify-center w-11 h-11 rounded-2xl bg-gradient-to-br from-primary to-violet-700 shadow-lg shadow-primary/40 shrink-0">
+            <GraduationCap className="h-5 w-5 text-white" strokeWidth={2} />
           </div>
           <div className="min-w-0">
-            <p className="font-bold text-slate-900 dark:text-white text-[16px] tracking-tight leading-none font-display">SchoolPay</p>
-            <p className="text-[11px] font-medium text-slate-400 dark:text-slate-500 uppercase tracking-widest mt-1.5 leading-none">{schoolName}</p>
+            <p className="font-bold text-white text-[17px] tracking-tight leading-none font-display">SchoolPay</p>
+            <p className="text-[10px] font-medium uppercase tracking-[0.18em] mt-1.5 leading-none" style={{ color: 'var(--sidebar-text)' }}>
+              {schoolName}
+            </p>
           </div>
         </div>
       </div>
@@ -60,31 +65,37 @@ function NavContent({
               key={item.href}
               href={item.href}
               onClick={onClose}
-              className={cn(
-                'group flex items-center gap-3 px-4 py-3 rounded-xl text-[14px] font-semibold transition-all duration-200 border border-transparent',
-                isActive
-                  ? 'bg-primary/5 text-primary border-primary/10 shadow-sm'
-                  : 'text-slate-500 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-100/50 dark:hover:bg-white/[0.05]'
-              )}
+              className="group flex items-center gap-3 px-4 py-3 rounded-2xl text-[13.5px] font-semibold transition-all duration-200 relative overflow-hidden"
+              style={isActive ? {
+                background: 'var(--sidebar-active-bg)',
+                border: '1px solid var(--sidebar-active-border)',
+                color: 'var(--sidebar-text-active)',
+              } : {
+                color: 'var(--sidebar-text)',
+                border: '1px solid transparent',
+              }}
             >
+              {isActive && (
+                <div className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-8 rounded-r-full bg-primary shadow-[0_0_8px_rgba(91,76,246,0.8)]" />
+              )}
               <Icon className={cn(
                 'h-[18px] w-[18px] shrink-0 transition-all duration-200',
-                isActive ? 'text-primary scale-110' : 'text-slate-400 group-hover:text-slate-600 dark:group-hover:text-slate-300'
-              )} strokeWidth={1.5} />
+                isActive ? 'text-primary' : 'opacity-50 group-hover:opacity-80'
+              )} strokeWidth={1.75} />
               <span className="truncate flex-1 font-medium">{item.label}</span>
-              {isActive && (
-                <div className="relative flex items-center justify-center h-2 w-2">
-                  <span className="absolute animate-ping h-full w-full rounded-full bg-primary/40 opacity-75" />
-                  <span className="relative rounded-full h-1.5 w-1.5 bg-primary" />
-                </div>
-              )}
             </Link>
           )
         })}
       </nav>
 
-      <div className="px-6 py-6 border-t border-slate-100 dark:border-white/[0.06] mt-auto">
-        <p className="text-[10px] font-bold text-slate-300 uppercase tracking-widest text-center">SchoolPay v2.0</p>
+      {/* Footer */}
+      <div className="px-6 py-5 border-t mt-auto" style={{ borderColor: 'var(--sidebar-border)' }}>
+        <div className="flex items-center gap-2">
+          <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse-slow" />
+          <p className="text-[10px] font-bold uppercase tracking-widest" style={{ color: 'var(--sidebar-text)' }}>
+            Système Actif
+          </p>
+        </div>
       </div>
     </div>
   )
@@ -96,14 +107,14 @@ export function Sidebar({ user, isOpen, onClose }: SidebarProps) {
 
   return (
     <>
-      {/* Desktop - Floating style */}
-      <div className="hidden lg:flex w-[260px] p-4 flex-col shrink-0">
-        <div className="flex-1 rounded-[2rem] border border-slate-200/60 dark:border-white/[0.06] bg-white dark:bg-slate-950 shadow-xl shadow-slate-200/40 dark:shadow-none overflow-hidden">
-          <NavContent 
-            filteredItems={filteredItems} 
-            pathname={pathname} 
-            onClose={onClose} 
-            schoolName={user.schoolName} 
+      {/* Desktop - Floating dark panel */}
+      <div className="hidden lg:flex w-[264px] p-4 flex-col shrink-0">
+        <div className="flex-1 rounded-[1.75rem] overflow-hidden shadow-card-dark" style={{ background: 'var(--sidebar-bg)', border: '1px solid var(--sidebar-border)' }}>
+          <NavContent
+            filteredItems={filteredItems}
+            pathname={pathname}
+            onClose={onClose}
+            schoolName={user.schoolName}
           />
         </div>
       </div>
@@ -116,19 +127,19 @@ export function Sidebar({ user, isOpen, onClose }: SidebarProps) {
             onClick={onClose}
             aria-hidden="true"
           />
-          <div className="relative w-[280px] bg-white dark:bg-slate-950 flex flex-col shadow-2xl h-full transform transition-transform duration-300">
+          <div className="relative w-[280px] flex flex-col shadow-2xl h-full transform transition-transform duration-300 overflow-hidden" style={{ background: 'var(--sidebar-bg)' }}>
             <button
               onClick={onClose}
-              className="absolute top-6 right-6 p-2 rounded-full bg-slate-100 hover:bg-slate-200 transition-colors z-10"
+              className="absolute top-6 right-6 p-2 rounded-full bg-white/10 hover:bg-white/20 transition-colors z-10"
               aria-label="Fermer le menu"
             >
-              <X className="h-4 w-4 text-slate-500" />
+              <X className="h-4 w-4 text-white/70" />
             </button>
-            <NavContent 
-              filteredItems={filteredItems} 
-              pathname={pathname} 
-              onClose={onClose} 
-              schoolName={user.schoolName} 
+            <NavContent
+              filteredItems={filteredItems}
+              pathname={pathname}
+              onClose={onClose}
+              schoolName={user.schoolName}
             />
           </div>
         </div>

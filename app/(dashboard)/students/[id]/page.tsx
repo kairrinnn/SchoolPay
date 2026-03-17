@@ -71,11 +71,15 @@ export default async function StudentProfilePage({ params }: { params: { id: str
         </Button>
       </Link>
 
-      {/* Profile header — dark card */}
-      <div className="bg-slate-900 rounded-xl p-6 relative overflow-hidden">
+      {/* Profile header — dark gradient card */}
+      <div className="rounded-[1.75rem] p-7 relative overflow-hidden" style={{ background: 'linear-gradient(135deg, #0A0918 0%, #1A0F2E 100%)' }}>
+        {/* Glow behind avatar */}
+        <div className="absolute left-6 top-1/2 -translate-y-1/2 w-24 h-24 rounded-full bg-primary/20 blur-2xl" />
         {/* Decorative circle */}
         <div className="absolute -right-8 -top-8 w-40 h-40 rounded-full bg-white/[0.03]" />
         <div className="absolute -right-2 top-8 w-20 h-20 rounded-full bg-white/[0.03]" />
+        {/* Bottom accent line */}
+        <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-primary/40 to-transparent" />
 
         <div className="flex items-start justify-between gap-4 flex-wrap relative">
           <div className="flex items-center gap-4">
@@ -138,7 +142,7 @@ export default async function StudentProfilePage({ params }: { params: { id: str
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {/* Info Card */}
-        <div className="bg-white rounded-xl border border-slate-200/60 shadow-sm p-5">
+        <div className="glass-card rounded-[1.5rem] p-5">
           <p className="text-[10px] font-semibold text-slate-400 uppercase tracking-widest mb-4">Informations</p>
           <div className="space-y-3.5">
             {[
@@ -161,7 +165,7 @@ export default async function StudentProfilePage({ params }: { params: { id: str
         </div>
 
         {/* Payments Card */}
-        <div className="bg-white rounded-xl border border-slate-200/60 shadow-sm p-5 md:col-span-2">
+        <div className="glass-card rounded-[1.5rem] p-5 md:col-span-2">
           <div className="flex items-center justify-between mb-4">
             <p className="text-[10px] font-semibold text-slate-400 uppercase tracking-widest">Paiements</p>
             <PaymentActions student={student} />
@@ -236,7 +240,7 @@ export default async function StudentProfilePage({ params }: { params: { id: str
 
       {/* Reminders */}
       {student.reminders.length > 0 && (
-        <div className="bg-white rounded-xl border border-slate-200/60 shadow-sm p-5">
+        <div className="glass-card rounded-[1.5rem] p-5">
           <p className="text-[10px] font-semibold text-slate-400 uppercase tracking-widest mb-4">Historique des rappels</p>
           <div className="space-y-3">
             {student.reminders.map((reminder) => (

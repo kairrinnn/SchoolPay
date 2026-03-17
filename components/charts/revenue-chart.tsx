@@ -41,10 +41,10 @@ export function RevenueChart({ data }: { data: RevenueDataPoint[] }) {
           }}
           itemStyle={{ padding: '2px 0' }}
           labelStyle={{ color: '#0f172a', marginBottom: '8px', fontWeight: '800' }}
-          formatter={(value: any, name: string) => [
+          formatter={(value: any, name: any) => [
             new Intl.NumberFormat('fr-MA', { style: 'currency', currency: 'MAD', minimumFractionDigits: 0 }).format(Number(value) || 0),
             name === 'attendu' ? 'Attendu' : 'Reçu',
-          ]}
+          ] as any}
         />
         <Legend
           verticalAlign="top"
@@ -58,12 +58,12 @@ export function RevenueChart({ data }: { data: RevenueDataPoint[] }) {
         <Bar dataKey="recu" fill="url(#colorRecu)" radius={[6, 6, 0, 0]} maxBarSize={40} />
         <defs>
           <linearGradient id="colorAttendu" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#818cf8" stopOpacity={1}/>
-            <stop offset="100%" stopColor="#6366f1" stopOpacity={1}/>
+            <stop offset="0%" stopColor="#8B7CF6" stopOpacity={1}/>
+            <stop offset="100%" stopColor="#5B4CF6" stopOpacity={1}/>
           </linearGradient>
           <linearGradient id="colorRecu" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#34d399" stopOpacity={1}/>
-            <stop offset="100%" stopColor="#10b981" stopOpacity={1}/>
+            <stop offset="0%" stopColor="#34D399" stopOpacity={1}/>
+            <stop offset="100%" stopColor="#059669" stopOpacity={1}/>
           </linearGradient>
         </defs>
       </BarChart>

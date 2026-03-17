@@ -45,7 +45,7 @@ export function Header({ user, onMenuClick }: HeaderProps) {
         {/* Quick Search Placeholder or other info can go here */}
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <button className="flex items-center gap-3 rounded-full pl-1.5 pr-4 py-1.5 bg-white dark:bg-slate-900 border border-slate-200/60 dark:border-white/[0.08] shadow-sm hover:shadow-md transition-all duration-200 outline-none group">
+            <button className="flex items-center gap-3 rounded-full pl-1.5 pr-4 py-1.5 bg-white/80 backdrop-blur-sm border border-white/90 shadow-glass hover:shadow-glass-lg transition-all duration-200 outline-none group">
               <Avatar className="h-8 w-8 ring-2 ring-transparent group-hover:ring-primary/20 transition-all duration-200">
                 <AvatarFallback className="bg-primary text-white text-[12px] font-bold">
                   {initials}

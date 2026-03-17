@@ -180,7 +180,7 @@ export default async function DashboardPage() {
           <h1 className="text-[32px] font-extrabold text-slate-900 tracking-tight font-display">Bienvenue, {session?.user?.name?.split(' ')[0]} 👋</h1>
           <p className="text-[14px] font-medium text-slate-500 mt-1">Voici ce qui se passe dans votre établissement ce mois-ci.</p>
         </div>
-        <div className="flex items-center gap-2 bg-white px-4 py-2 rounded-2xl border border-slate-200/60 shadow-sm">
+        <div className="flex items-center gap-2 glass-card px-4 py-2 rounded-2xl">
           <Clock className="h-4 w-4 text-primary" />
           <span className="text-[13px] font-bold text-slate-700 uppercase tracking-wider">{formatMonth(stats.currentMonth, stats.currentYear)}</span>
         </div>
@@ -192,7 +192,7 @@ export default async function DashboardPage() {
           const Icon = card.icon
           const content = (
             <div className={cn(
-              'group bg-white rounded-[2rem] border border-slate-200/50 shadow-lg shadow-slate-200/30 p-7 relative overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/5',
+              'group glass-card glass-card-hover rounded-[2rem] p-7 relative overflow-hidden animate-card-enter',
               card.href && 'cursor-pointer'
             )}>
               <div className={cn('w-12 h-12 rounded-2xl flex items-center justify-center mb-5 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3', card.iconColor.replace('text', 'bg').replace('-500', '-50'))}>
@@ -200,7 +200,7 @@ export default async function DashboardPage() {
               </div>
               <p className="text-[11px] font-bold text-slate-400 uppercase tracking-[0.15em] mb-1">{card.title}</p>
               <div className="flex items-baseline gap-2">
-                <p className="text-[40px] font-extrabold text-slate-900 tracking-tighter leading-none">{card.value}</p>
+                <p className="text-[42px] font-extrabold text-slate-900 tracking-tighter leading-none font-display">{card.value}</p>
                 {card.subtitle && <p className="text-[12px] font-bold text-slate-400 group-hover:text-primary transition-colors">{card.subtitle}</p>}
               </div>
               
@@ -219,8 +219,8 @@ export default async function DashboardPage() {
       <div className="grid grid-cols-1 xl:grid-cols-3 gap-8">
         {/* Main Chart Section */}
         <div className="xl:col-span-2 space-y-8">
-          <div className="bg-white rounded-[2.5rem] border border-slate-200/50 shadow-xl shadow-slate-200/30 overflow-hidden">
-            <div className="p-8 border-b border-slate-50 flex items-center justify-between">
+          <div className="glass-card rounded-[2.5rem] overflow-hidden">
+            <div className="p-8 border-b border-white/60 flex items-center justify-between">
               <div>
                 <h3 className="text-[18px] font-bold text-slate-900 font-display">Performance des Revenus</h3>
                 <p className="text-[13px] font-medium text-slate-400">Analyse comparative des 6 derniers mois</p>
@@ -257,8 +257,8 @@ export default async function DashboardPage() {
         {/* Sidebar Activity Section */}
         <div className="space-y-8">
           {/* Recent Activity Card */}
-          <div className="bg-white rounded-[2.5rem] border border-slate-200/50 shadow-xl shadow-slate-200/30 overflow-hidden flex flex-col h-full">
-            <div className="p-8 border-b border-slate-50">
+          <div className="glass-card rounded-[2.5rem] overflow-hidden flex flex-col h-full">
+            <div className="p-8 border-b border-white/60">
               <h3 className="text-[18px] font-bold text-slate-900 font-display">Flux d'Activité</h3>
               <p className="text-[13px] font-medium text-slate-400 leading-tight">Suivi en temps réel des opérations</p>
             </div>
@@ -331,7 +331,7 @@ export default async function DashboardPage() {
               )}
             </div>
 
-            <div className="p-8 bg-slate-50/50 mt-auto flex items-center justify-center gap-2">
+            <div className="p-8 bg-white/30 backdrop-blur-sm mt-auto flex items-center justify-center gap-2">
               <span className="h-2 w-2 rounded-full bg-primary animate-pulse" />
               <p className="text-[11px] font-bold text-slate-500 uppercase tracking-widest">Système Opérationnel</p>
             </div>

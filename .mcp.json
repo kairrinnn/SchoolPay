@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "context7": {
+      "command": "npx",
+      "args": ["ctx7", "mcp"]
+    },
+    "magic": {
+      "command": "npx",
+      "args": ["-y", "@21st-dev/magic@latest", "API_KEY=an_sk_77b0bac5625f795dcd8118be4fb87862836911f105a8be339bffe56b20b1bc8f"]
+    }
+  }
+}

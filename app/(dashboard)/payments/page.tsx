@@ -84,7 +84,7 @@ export default async function PaymentsPage({
     <div className="space-y-5">
       {/* Header */}
       <div className="flex items-baseline gap-3">
-        <h1 className="text-[22px] font-semibold text-slate-900 tracking-tight">Paiements</h1>
+        <h1 className="text-[28px] font-extrabold text-slate-900 tracking-tight font-display">Paiements</h1>
         <span className="text-[13px] text-slate-400">{formatMonth(month, year)}</span>
       </div>
 
@@ -97,10 +97,10 @@ export default async function PaymentsPage({
               key={`${m.month}-${m.year}`}
               href={`/payments?month=${m.month}&year=${m.year}`}
               className={cn(
-                'shrink-0 px-3.5 py-1.5 rounded-full text-[12px] font-medium transition-colors',
+                'shrink-0 px-3.5 py-1.5 rounded-full text-[12px] font-bold transition-all duration-200',
                 isActive
-                  ? 'bg-primary text-white'
-                  : 'bg-slate-100 text-slate-500 hover:bg-slate-200 hover:text-slate-700'
+                  ? 'bg-primary text-white shadow-primary-glow scale-105'
+                  : 'bg-white/60 backdrop-blur-sm border border-white/80 text-slate-500 hover:bg-white hover:text-slate-700'
               )}
             >
               {MONTHS_FR[m.month]}
@@ -110,8 +110,8 @@ export default async function PaymentsPage({
       </div>
 
       {/* Stats strip */}
-      <div className="bg-white rounded-xl border border-slate-200/60 shadow-sm overflow-hidden">
-        <div className="grid grid-cols-2 md:grid-cols-4 divide-x divide-y md:divide-y-0 divide-slate-100">
+      <div className="glass-card rounded-[1.5rem] overflow-hidden">
+        <div className="grid grid-cols-2 md:grid-cols-4 divide-x divide-y md:divide-y-0 divide-white/40">
           {[
             { label: 'Total', value: stats.total, color: 'text-slate-900' },
             { label: 'Payés', value: stats.paid, color: 'text-emerald-600' },
@@ -119,13 +119,13 @@ export default async function PaymentsPage({
             { label: 'En retard', value: stats.late, color: 'text-red-500' },
           ].map(s => (
             <div key={s.label} className="px-5 py-4">
-              <p className={cn('text-[28px] font-bold leading-none', s.color)}>{s.value}</p>
+              <p className={cn('text-[32px] font-extrabold leading-none font-display', s.color)}>{s.value}</p>
               <p className="text-[11px] text-slate-400 mt-1.5 uppercase tracking-wide font-medium">{s.label}</p>
             </div>
           ))}
         </div>
         {stats.paid > 0 && (
-          <div className="px-5 py-2.5 border-t border-slate-100 bg-emerald-50/50">
+          <div className="px-5 py-2.5 border-t border-white/40 bg-emerald-50/40">
             <p className="text-[12px] text-emerald-700 font-medium">
               Total reçu ce mois : <span className="font-semibold">{formatCurrency(stats.totalAmount)}</span>
             </p>
@@ -134,9 +134,9 @@ export default async function PaymentsPage({
       </div>
 
       {/* Table with filter tabs */}
-      <div className="bg-white rounded-xl border border-slate-200/60 shadow-sm overflow-hidden">
+      <div className="glass-card rounded-[1.5rem] overflow-hidden">
         {/* Filter tabs */}
-        <div className="flex items-center gap-0.5 px-4 pt-3 pb-0 border-b border-slate-100">
+        <div className="flex items-center gap-0.5 px-4 pt-3 pb-0 border-b border-white/40">
           {filterTabs.map(tab => (
             <Link
               key={tab.key}
@@ -169,7 +169,7 @@ export default async function PaymentsPage({
           <div className="overflow-x-auto">
             <table className="w-full">
               <thead>
-                <tr className="border-b border-slate-100">
+                <tr className="border-b border-white/40 bg-white/20">
                   <th className="text-left text-[10px] font-semibold text-slate-400 uppercase tracking-wider px-4 py-3">Élève</th>
                   <th className="text-left text-[10px] font-semibold text-slate-400 uppercase tracking-wider px-4 py-3 hidden md:table-cell">Classe</th>
                   <th className="text-left text-[10px] font-semibold text-slate-400 uppercase tracking-wider px-4 py-3">Montant</th>
@@ -181,10 +181,7 @@ export default async function PaymentsPage({
                 {payments.map((payment, i) => {
                   const initials = `${payment.student.firstName[0]}${payment.student.lastName[0]}`
                   return (
-                    <tr key={payment.id} className={cn(
-                      'border-b border-slate-100/80 last:border-0 hover:bg-slate-50/70 transition-colors',
-                      i % 2 !== 0 ? 'bg-slate-50/30' : ''
-                    )}>
+                    <tr key={payment.id} className="border-b border-white/30 last:border-0 hover:bg-white/60 transition-colors duration-150">
                       <td className="px-4 py-3">
                         <div className="flex items-center gap-2.5">
                           <div className={cn('w-7 h-7 rounded-full flex items-center justify-center text-[10px] font-semibold shrink-0', avatarColor(initials))}>
@@ -222,7 +219,7 @@ export default async function PaymentsPage({
           </div>
         )}
         {payments.length > 0 && (
-          <div className="px-4 py-2.5 border-t border-slate-100 bg-slate-50/40">
+          <div className="px-4 py-2.5 border-t border-white/40 bg-white/20">
             <p className="text-[11px] text-slate-400">{payments.length} paiement{payments.length > 1 ? 's' : ''}</p>
           </div>
         )}

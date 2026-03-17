@@ -11,7 +11,7 @@ interface AuditLogParams {
 export async function logAudit({ schoolId, userId, action, entityId, details }: AuditLogParams) {
   try {
     await prisma.auditLog.create({
-      data: { schoolId, userId, action, entityId, details },
+      data: { schoolId, userId, action, entityId, details: details as any },
     })
   } catch (err) {
     console.error('[audit] Failed to write audit log:', action, entityId, err)

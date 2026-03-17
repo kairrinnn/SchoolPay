@@ -38,10 +38,10 @@ export const STATUS_LABELS: Record<string, string> = {
 }
 
 export const STATUS_COLORS: Record<string, string> = {
-  PAID: 'text-green-700 bg-green-100',
-  PENDING: 'text-yellow-700 bg-yellow-100',
-  LATE: 'text-red-700 bg-red-100',
-  PARTIAL: 'text-orange-700 bg-orange-100',
+  PAID: 'bg-emerald-50 text-emerald-700 border border-emerald-200/80',
+  PENDING: 'bg-amber-50 text-amber-700 border border-amber-200/80',
+  LATE: 'bg-red-50 text-red-700 border border-red-200/80',
+  PARTIAL: 'bg-orange-50 text-orange-700 border border-orange-200/80',
 }
 
 export const ROLE_LABELS = {

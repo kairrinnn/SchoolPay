@@ -19,9 +19,12 @@ export function DashboardShell({ user, children }: { user: User; children: React
 
   return (
     <div className="flex h-screen bg-background overflow-hidden relative">
-      {/* Background decorations for a more premium look */}
-      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/5 rounded-full blur-[100px] -mr-64 -mt-64" />
-      <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-primary/5 rounded-full blur-[100px] -ml-64 -mb-64" />
+      {/* Aurora blobs */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div className="absolute -top-40 -left-20 h-[640px] w-[640px] rounded-full bg-violet-500/[0.06] blur-[120px]" />
+        <div className="absolute -bottom-40 -right-20 h-[520px] w-[520px] rounded-full bg-cyan-400/[0.05] blur-[100px]" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[420px] w-[420px] rounded-full bg-violet-600/[0.04] blur-[80px]" />
+      </div>
 
       <div data-sidebar className="print:hidden h-full"><Sidebar user={user} isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} /></div>
       <div className="flex flex-col flex-1 overflow-hidden relative">

@@ -73,9 +73,9 @@ export function StudentsTable({ students, classes, canWrite }: {
       </div>
 
       {/* Modern Table Container */}
-      <div className="bg-white rounded-[2.5rem] border border-slate-200/50 overflow-hidden shadow-xl shadow-slate-200/30">
+      <div className="glass-card rounded-[2rem] overflow-hidden">
         {filtered.length === 0 ? (
-          <div className="text-center py-24 bg-slate-50/20">
+          <div className="text-center py-24 bg-white/20">
             <div className="w-16 h-16 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-4">
                <Search className="h-6 w-6 text-slate-300" />
             </div>
@@ -86,7 +86,7 @@ export function StudentsTable({ students, classes, canWrite }: {
           <div className="overflow-x-auto">
             <table className="w-full border-collapse">
               <thead>
-                <tr className="bg-slate-50/40 border-b border-slate-100">
+                <tr className="bg-white/30 border-b border-white/40">
                   <th className="text-left text-[11px] font-bold text-slate-400 uppercase tracking-[0.2em] px-8 py-5">Identité Étudiant</th>
                   <th className="text-left text-[11px] font-bold text-slate-400 uppercase tracking-[0.2em] px-6 py-5 hidden md:table-cell">Groupe / Classe</th>
                   <th className="text-left text-[11px] font-bold text-slate-400 uppercase tracking-[0.2em] px-6 py-5 hidden lg:table-cell">Contact Parent</th>
@@ -107,7 +107,7 @@ export function StudentsTable({ students, classes, canWrite }: {
                   return (
                     <tr
                       key={student.id}
-                      className="group hover:bg-slate-50/50 transition-all duration-300"
+                      className="group hover:bg-white/60 transition-colors duration-150 border-b border-white/20 last:border-0"
                     >
                       <td className="px-8 py-5">
                         <div className="flex items-center gap-4">
@@ -136,7 +136,7 @@ export function StudentsTable({ students, classes, canWrite }: {
                       </td>
                       <td className="px-6 py-5 text-center">
                         {currentPayment ? (
-                          <div className={cn('inline-flex items-center px-4 py-1.5 rounded-full text-[11px] font-bold border', STATUS_COLORS[currentPayment.status])}>
+                          <div className={cn('inline-flex items-center px-4 py-1.5 rounded-full text-[11px] font-bold', STATUS_COLORS[currentPayment.status])}>
                              <span className={cn('w-2 h-2 rounded-full mr-2', 
                                String(currentPayment.status) === 'PAID' ? 'bg-emerald-500' : 
                                String(currentPayment.status) === 'PARTIAL' ? 'bg-amber-400' : 
