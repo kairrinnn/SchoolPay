@@ -1,0 +1,165 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model School {
+  id                String    @id @default(cuid())
+  name              String
+  address           String?
+  phone             String?
+  email             String?
+  defaultMonthlyFee Float     @default(0)
+  reminderTemplate  String    @default("Bonjour {parentName}, ceci est un rappel que les frais scolaires de {studentName} pour le mois de {month} sont en attente. Merci de contacter l'administration.")
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  users      User[]
+  students   Student[]
+  classes    Class[]
+  payments   Payment[]
+  reminders  Reminder[]
+  auditLogs  AuditLog[]
+
+  @@index([id])
+}
+
+model User {
+  id            String    @id @default(cuid())
+  name          String
+  email         String    @unique
+  password      String
+  role          Role      @default(ADMIN)
+  schoolId      String
+  school        School    @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  reminders  Reminder[]
+  auditLogs  AuditLog[]
+
+  @@index([schoolId])
+  @@index([email])
+}
+
+model Class {
+  id        String    @id @default(cuid())
+  name      String
+  schoolId  String
+  school    School    @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  students  Student[]
+
+  @@index([schoolId])
+  @@unique([name, schoolId])
+}
+
+model Student {
+  id           String        @id @default(cuid())
+  firstName    String
+  lastName     String
+  classId      String
+  class        Class         @relation(fields: [classId], references: [id])
+  parentName   String
+  parentPhone  String
+  monthlyFee   Float
+  schoolId     String
+  school       School        @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  notes        String?
+  status       StudentStatus @default(ACTIVE)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  payments   Payment[]
+  reminders  Reminder[]
+
+  @@index([schoolId])
+  @@index([classId])
+  @@index([status])
+}
+
+model Payment {
+  id            String        @id @default(cuid())
+  studentId     String
+  student       Student       @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  schoolId      String
+  school        School        @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  amount        Float
+  month         Int           // 1-12
+  year          Int
+  status        PaymentStatus @default(PENDING)
+  paymentMethod PaymentMethod @default(CASH)
+  paidAt        DateTime?
+  notes         String?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  @@index([schoolId])
+  @@index([studentId])
+  @@index([status])
+  @@unique([studentId, month, year])
+}
+
+model Reminder {
+  id          String    @id @default(cuid())
+  studentId   String
+  student     Student   @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  schoolId    String
+  school      School    @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  sentById    String
+  sentBy      User      @relation(fields: [sentById], references: [id])
+  message     String
+  channel     String    @default("in-app")
+  createdAt   DateTime  @default(now())
+
+  @@index([schoolId])
+  @@index([studentId])
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  schoolId  String
+  school    School   @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  action    String
+  entityId  String
+  details   Json?
+  createdAt DateTime @default(now())
+
+  @@index([schoolId])
+  @@index([createdAt])
+}
+
+enum Role {
+  DIRECTOR
+  ADMIN
+  ACCOUNTANT
+}
+
+enum PaymentStatus {
+  PAID
+  PENDING
+  LATE
+  PARTIAL
+}
+
+enum StudentStatus {
+  ACTIVE
+  INACTIVE
+  GRADUATED
+  LEFT_SCHOOL
+}
+
+enum PaymentMethod {
+  CASH
+  BANK_TRANSFER
+  CHECK
+  MOBILE_PAYMENT
+}
